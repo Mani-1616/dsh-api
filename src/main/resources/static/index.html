@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Service Hub</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-top">
+                <h1><i class="fas fa-shield-alt"></i> Service Hub</h1>
+                <div class="selector-container">
+                    <div class="user-selector" id="userSelector">
+                        <label for="currentUserSelect">User:</label>
+                        <select id="currentUserSelect" class="user-select-input">
+                            <option value="">Select User</option>
+                        </select>
+                    </div>
+                    <div class="org-selector" id="orgSelector">
+                        <label for="currentOrgSelect">Organization:</label>
+                        <select id="currentOrgSelect" class="org-select-input">
+                            <option value="">Select Organization</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="organisations">
+                    <i class="fas fa-building"></i> Organizations
+                </button>
+                <button class="nav-btn" data-section="users">
+                    <i class="fas fa-users"></i> Users
+                </button>
+                <button class="nav-btn" data-section="roles">
+                    <i class="fas fa-user-tag"></i> Roles
+                </button>
+                <button class="nav-btn" data-section="groups">
+                    <i class="fas fa-layer-group"></i> Groups
+                </button>
+                <button class="nav-btn" data-section="permissions">
+                    <i class="fas fa-key"></i> Permissions
+                </button>
+                <button class="nav-btn" data-section="gateways">
+                    <i class="fas fa-network-wired"></i> Gateways
+                </button>
+                <button class="nav-btn" data-section="contents">
+                    <i class="fas fa-file-alt"></i> Contents
+                </button>
+                <button class="nav-btn" data-section="user-compact">
+                    <i class="fas fa-user-check"></i> User Compact
+                </button>
+                <button class="nav-btn" data-section="settings">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- Organizations Section -->
+            <section id="organisations" class="content-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-building"></i> Organizations</h2>
+                    <button class="btn btn-primary" onclick="showCreateOrgModal()">
+                        <i class="fas fa-plus"></i> New Organization
+                    </button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="orgSearch" placeholder="Search organizations..." class="search-input">
+                    <button class="btn btn-secondary" onclick="searchOrganizations()">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+                <div id="organisationsList" class="data-grid"></div>
+            </section>
+
+            <!-- Users Section -->
+            <section id="users" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> Users</h2>
+                    <div class="header-buttons">
+                        <button class="btn btn-primary" onclick="showCreateUserModal()">
+                            <i class="fas fa-plus"></i> New User
+                        </button>
+                    </div>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="userSearch" placeholder="Search users..." class="search-input">
+                    <button class="btn btn-secondary" onclick="searchUsers()">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+                <div id="usersList" class="data-grid"></div>
+            </section>
+
+            <!-- Roles Section -->
+            <section id="roles" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-tag"></i> Roles</h2>
+                    <button class="btn btn-primary" onclick="showCreateRoleModal()">
+                        <i class="fas fa-plus"></i> New Role
+                    </button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="roleSearch" placeholder="Search roles..." class="search-input">
+                    <button class="btn btn-secondary" onclick="searchRoles()">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+                <div id="rolesList" class="data-grid"></div>
+            </section>
+
+            <!-- Groups Section -->
+            <section id="groups" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-layer-group"></i> Groups</h2>
+                    <button class="btn btn-primary" onclick="showCreateGroupModal()">
+                        <i class="fas fa-plus"></i> New Group
+                    </button>
+                </div>
+                <div id="groupsList" class="data-grid"></div>
+            </section>
+
+            <!-- Permissions Section -->
+            <section id="permissions" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-key"></i> Permissions</h2>
+                    <button class="btn btn-primary" onclick="showCreatePermissionModal()">
+                        <i class="fas fa-plus"></i> New Permission
+                    </button>
+                </div>
+                <div class="search-bar">
+                    <button class="btn btn-secondary" onclick="loadPermissions()">
+                        <i class="fas fa-refresh"></i> Load
+                    </button>
+                </div>
+                <div id="permissionsList" class="data-grid"></div>
+            </section>
+
+
+            <!-- Gateways Section -->
+            <section id="gateways" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-network-wired"></i> Gateways</h2>
+                    <button class="btn btn-primary" onclick="showCreateGatewayModal()">
+                        <i class="fas fa-plus"></i> New Gateway
+                    </button>
+                </div>
+                <div id="gatewaysList" class="data-grid"></div>
+            </section>
+
+            <!-- Contents Section -->
+            <section id="contents" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-file-alt"></i> Digital Contents</h2>
+                    <button class="btn btn-primary" onclick="showCreateContentModal()">
+                        <i class="fas fa-plus"></i> New Content
+                    </button>
+                </div>
+                <div id="contentsList" class="data-grid"></div>
+            </section>
+
+            <!-- User Compact Section -->
+            <section id="user-compact" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-check"></i> User Compact</h2>
+                </div>
+                <div class="user-compact-form">
+                    <div class="form-group">
+                        <label for="userCompactSelect">Select User:</label>
+                        <select id="userCompactSelect" class="select-input">
+                            <option value="">Choose a user...</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" onclick="getUserCompact()">
+                            <i class="fas fa-search"></i> Get User Compact
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearUserCompact()">
+                            <i class="fas fa-times"></i> Clear
+                        </button>
+                        <button class="btn btn-info" onclick="viewUserCompactJson()" id="viewJsonBtn" style="display: none;">
+                            <i class="fas fa-code"></i> View JSON
+                        </button>
+                    </div>
+                </div>
+                <div id="userCompactResult" class="user-compact-result"></div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cog"></i> Settings</h2>
+                </div>
+                <div class="settings-container">
+                    <div class="settings-section">
+                        <h3><i class="fas fa-user-shield"></i> Portal Admin Management</h3>
+                        <div class="admin-management-form">
+                            <div class="form-group">
+                                <label for="adminUserSelect">Select User:</label>
+                                <select id="adminUserSelect" class="select-input">
+                                    <option value="">Choose a user...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="adminLevelSelect">Action:</label>
+                                <select id="adminLevelSelect" class="select-input">
+                                    <option value="">Select action...</option>
+                                    <option value="super-admin">Grant Super Admin Access</option>
+                                    <option value="revoke-super-admin">Revoke Super Admin Access</option>
+                                </select>
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn btn-primary" onclick="updateUserAdminLevel()">
+                                    <i class="fas fa-save"></i> Update Admin Level
+                                </button>
+                                <button class="btn btn-secondary" onclick="clearAdminForm()">
+                                    <i class="fas fa-times"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3><i class="fas fa-list"></i> Current Admin Users</h3>
+                        <div id="adminUsersList" class="admin-users-list"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Organization Modal -->
+    <div id="orgModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="orgModalTitle">Create Organization</h3>
+                <span class="close" onclick="closeModal('orgModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="orgForm">
+                    <div class="form-group">
+                        <label for="orgName">Name *</label>
+                        <input type="text" id="orgName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orgDisplayName">Display Name</label>
+                        <input type="text" id="orgDisplayName">
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="orgIsTrial">
+                            <span class="checkmark"></span>
+                            Trial Organization
+                        </label>
+                        <small class="form-help">Trial organizations will expire after 14 days</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('orgModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveOrganization()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Modal -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="userModalTitle">Create User</h3>
+                <span class="close" onclick="closeModal('userModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="userForm">
+                    <div class="form-group">
+                        <label for="userUsername">Username *</label>
+                        <input type="text" id="userUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmail">Email *</label>
+                        <input type="email" id="userEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userFirstName">First Name *</label>
+                        <input type="text" id="userFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userLastName">Last Name *</label>
+                        <input type="text" id="userLastName" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('userModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveUser()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User to Organization Modal -->
+    <div id="addUserToOrgModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add User to Organization</h3>
+                <span class="close" onclick="closeModal('addUserToOrgModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addUserToOrgForm">
+                    <div class="form-group">
+                        <label for="addUserToOrgUserId">User:</label>
+                        <select id="addUserToOrgUserId" name="userId" required class="form-input">
+                            <option value="">Select User</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="addUserToOrgOrgId">Organization:</label>
+                        <select id="addUserToOrgOrgId" name="orgId" required class="form-input">
+                            <option value="">Select Organization</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="addUserToOrgInvitedBy">Invited By:</label>
+                        <input type="text" id="addUserToOrgInvitedBy" name="invitedBy" required class="form-input" placeholder="Enter your username">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('addUserToOrgModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="addUserToOrganization()">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete User Modal -->
+    <div id="deleteUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Delete User</h3>
+                <span class="close" onclick="closeModal('deleteUserModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="deleteUserForm">
+                    <div class="form-group">
+                        <label for="deleteUserUserId">User:</label>
+                        <input type="text" id="deleteUserUserId" name="userId" readonly class="form-input">
+                    </div>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>Warning:</strong> This will remove the user from the current organization. The user entity will not be deleted.
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('deleteUserModal')">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmDeleteUser()">Remove from Organization</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User to Group Modal -->
+    <div id="addUserToGroupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add User to Group</h3>
+                <span class="close" onclick="closeModal('addUserToGroupModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addUserToGroupForm">
+                    <div class="form-group">
+                        <label for="addUserToGroupUserId">User:</label>
+                        <input type="text" id="addUserToGroupUserId" name="userId" readonly class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="addUserToGroupOrgId">Organization:</label>
+                        <input type="text" id="addUserToGroupOrgId" name="orgId" readonly class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="addUserToGroupGroupId">Group:</label>
+                        <select id="addUserToGroupGroupId" name="groupId" required class="form-input">
+                            <option value="">Select Group</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="addUserToGroupAssignedBy">Assigned By:</label>
+                        <input type="text" id="addUserToGroupAssignedBy" name="assignedBy" required class="form-input" placeholder="Enter your username">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('addUserToGroupModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="addUserToGroup()">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Organization Management Modal -->
+    <div id="userOrgManagementModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage User Organizations</h3>
+                <span class="close" onclick="closeModal('userOrgManagementModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="userOrgManagementForm">
+                    <div class="form-group">
+                        <label for="userOrgManagementUserId">User:</label>
+                        <input type="text" id="userOrgManagementUserId" name="userId" readonly class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="userOrgManagementCurrentOrgs">Current Organizations:</label>
+                        <div id="userOrgManagementCurrentOrgs" class="current-groups-display"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="userOrgManagementAddOrg">Add to Organization:</label>
+                        <select id="userOrgManagementAddOrg" name="orgId" class="form-input">
+                            <option value="">Select Organization to Add</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="userOrgManagementInvitedBy">Invited By:</label>
+                        <input type="text" id="userOrgManagementInvitedBy" name="invitedBy" class="form-input" placeholder="Enter your username">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('userOrgManagementModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="addUserToOrganizationFromModal()">Add to Organization</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Group Management Modal -->
+    <div id="userGroupManagementModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage User Groups</h3>
+                <span class="close" onclick="closeModal('userGroupManagementModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="userGroupManagementForm">
+                    <div class="form-group">
+                        <label for="userGroupManagementUserId">User:</label>
+                        <input type="text" id="userGroupManagementUserId" name="userId" readonly class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="userGroupManagementOrgId">Organization:</label>
+                        <input type="text" id="userGroupManagementOrgId" name="orgId" readonly class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="userGroupManagementCurrentGroups">Current Groups:</label>
+                        <div id="userGroupManagementCurrentGroups" class="current-groups-display"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="userGroupManagementAddGroup">Add to Group:</label>
+                        <select id="userGroupManagementAddGroup" name="groupId" class="form-input">
+                            <option value="">Select Group to Add</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="userGroupManagementAssignedBy">Assigned By:</label>
+                        <input type="text" id="userGroupManagementAssignedBy" name="assignedBy" class="form-input" placeholder="Enter your username">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('userGroupManagementModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="addUserToGroupFromModal()">Add to Group</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Role Modal -->
+    <div id="roleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="roleModalTitle">Create Role</h3>
+                <span class="close" onclick="closeModal('roleModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="roleForm">
+                    <div class="form-group">
+                        <label for="roleName">Name *</label>
+                        <input type="text" id="roleName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="roleDescription">Description</label>
+                        <textarea id="roleDescription"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="rolePermissions">Permissions *</label>
+                        <div id="rolePermissionsContainer" class="permissions-container">
+                            <div class="permissions-loading">Loading permissions...</div>
+                        </div>
+                        <small class="form-help">Select one or more permissions for this role</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('roleModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveRole()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Group Modal -->
+    <div id="groupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="groupModalTitle">Create Group</h3>
+                <span class="close" onclick="closeModal('groupModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="groupForm">
+                    <div class="form-group">
+                        <label for="groupName">Name *</label>
+                        <input type="text" id="groupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="groupDescription">Description</label>
+                        <textarea id="groupDescription"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="groupRoleIds">Roles *</label>
+                        <div id="groupRoleSelection" class="role-selection-container">
+                            <div class="role-selection-header">
+                                <input type="text" id="groupRoleSearch" placeholder="Search roles..." class="form-input">
+                            </div>
+                            <div id="groupAvailableRoles" class="available-roles-list">
+                                <!-- Roles will be populated here -->
+                            </div>
+                            <div class="selected-roles-display">
+                                <label>Selected Roles:</label>
+                                <div id="groupSelectedRoles" class="selected-roles-list">
+                                    <!-- Selected roles will be displayed here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('groupModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveGroup()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Permission Modal -->
+    <div id="permissionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="permissionModalTitle">Create Permission</h3>
+                <span class="close" onclick="closeModal('permissionModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="permissionForm">
+                    <div class="form-group">
+                        <label for="permissionName">Name *</label>
+                        <input type="text" id="permissionName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="permissionDescription">Description</label>
+                        <textarea id="permissionDescription"></textarea>
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('permissionModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="savePermission()">Save</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Gateway Modal -->
+    <div id="gatewayModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="gatewayModalTitle">Create Gateway</h3>
+                <span class="close" onclick="closeModal('gatewayModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="gatewayForm">
+                    <div class="form-group">
+                        <label for="gatewayName">Name *</label>
+                        <input type="text" id="gatewayName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gatewayDescription">Description</label>
+                        <textarea id="gatewayDescription"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="gatewayUrl">URL *</label>
+                        <input type="url" id="gatewayUrl" required>
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('gatewayModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveGateway()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Modal -->
+    <div id="contentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="contentModalTitle">Create Digital Content</h3>
+                <span class="close" onclick="closeModal('contentModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="contentForm">
+                    <div class="form-group">
+                        <label for="contentName">Name *</label>
+                        <input type="text" id="contentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contentDescription">Description</label>
+                        <textarea id="contentDescription"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="contentType">Content Type *</label>
+                        <select id="contentType" required>
+                            <option value="">Select Content Type</option>
+                            <option value="API" selected>API</option>
+                            <option value="IFLOW">iFlow</option>
+                            <option value="EVENT">Event</option>
+                            <option value="DIGITAL_PRODUCT">Digital Product</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Versions</label>
+                        <div id="contentVersions"></div>
+                        <button type="button" class="btn btn-secondary" onclick="addContentVersionRow()"><i class="fas fa-plus"></i> Add Version</button>
+                    </div>
+                    <div class="form-group">
+                        <label for="contentVisibility">Visibility *</label>
+                        <select id="contentVisibility" required>
+                            <option value="">Select Visibility</option>
+                            <option value="INTERNAL" selected>Internal</option>
+                            <option value="EXTERNAL">External</option>
+                            <option value="PUBLIC">Public</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('contentModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveContent()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Group User Management Modal -->
+    <div id="groupUserManagementModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h3>Manage Group Users</h3>
+                <span class="close" onclick="closeModal('groupUserManagementModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="groupUserManagementGroupId">Group ID:</label>
+                    <input type="text" id="groupUserManagementGroupId" readonly class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="groupUserManagementGroupName">Group:</label>
+                    <input type="text" id="groupUserManagementGroupName" readonly class="form-input">
+                </div>
+                <div class="form-group">
+                    <div class="roles-container">
+                        <div class="roles-section">
+                            <h4>Available Users</h4>
+                            <div id="availableUsersList" class="roles-list"></div>
+                        </div>
+                        <div class="roles-section">
+                            <h4>Selected Users</h4>
+                            <div id="selectedUsersList" class="roles-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('groupUserManagementModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveGroupUsersManagement()">Save Users</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Group View Resources Modal (for default groups) -->
+    <div id="groupViewResourcesModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h3>View Group Resources</h3>
+                <span class="close" onclick="closeModal('groupViewResourcesModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="groupViewResourcesGroupId">Group ID:</label>
+                    <input type="text" id="groupViewResourcesGroupId" readonly class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="groupViewResourcesGroupName">Group:</label>
+                    <input type="text" id="groupViewResourcesGroupName" readonly class="form-input">
+                </div>
+                <div class="form-group">
+                    <div class="tab-container">
+                        <div class="tab-buttons">
+                            <button class="tab-button active" onclick="switchViewTab('view-gateways-tab')">Gateways</button>
+                            <button class="tab-button" onclick="switchViewTab('view-contents-tab')">Contents</button>
+                        </div>
+                        <div id="view-gateways-tab" class="tab-content active">
+                            <div class="roles-container">
+                                <div class="roles-section">
+                                    <h4>Selected Gateways</h4>
+                                    <div id="viewSelectedGatewaysList" class="roles-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="view-contents-tab" class="tab-content">
+                            <div class="roles-container">
+                                <div class="roles-section">
+                                    <h4>Selected Contents</h4>
+                                    <div id="viewSelectedContentsList" class="roles-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('groupViewResourcesModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Group Manage Resources Modal (for custom groups) -->
+    <div id="groupManageResourcesModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h3>Manage Group Resources</h3>
+                <span class="close" onclick="closeModal('groupManageResourcesModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="groupManageResourcesGroupId">Group ID:</label>
+                    <input type="text" id="groupManageResourcesGroupId" readonly class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="groupManageResourcesGroupName">Group:</label>
+                    <input type="text" id="groupManageResourcesGroupName" readonly class="form-input">
+                </div>
+                <div class="form-group">
+                    <div class="tab-container">
+                        <div class="tab-buttons">
+                            <button class="tab-button active" onclick="switchManageTab('manage-gateways-tab')">Gateways</button>
+                            <button class="tab-button" onclick="switchManageTab('manage-contents-tab')">Contents</button>
+                        </div>
+                        <div id="manage-gateways-tab" class="tab-content active">
+                            <div class="form-group">
+                                <label for="gatewayPermissionSelect">Gateway Permission</label>
+                                <select id="gatewayPermissionSelect">
+                                    <option value="READ" selected>Read</option>
+                                    <option value="WRITE">Write</option>
+                                    <option value="DELETE">Delete</option>
+                                    <option value="ADMIN">Admin</option>
+                                </select>
+                            </div>
+                            <div class="roles-container">
+                                <div class="roles-section">
+                                    <h4>Available Gateways</h4>
+                                    <div id="availableGatewaysList" class="roles-list"></div>
+                                </div>
+                                <div class="roles-section">
+                                    <h4>Selected Gateways</h4>
+                                    <div id="selectedGatewaysList" class="roles-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="manage-contents-tab" class="tab-content">
+                            <div class="form-group">
+                                <label for="contentPermissionSelect">Content Permission</label>
+                                <select id="contentPermissionSelect">
+                                    <option value="READ" selected>Read</option>
+                                    <option value="WRITE">Write</option>
+                                    <option value="DELETE">Delete</option>
+                                    <option value="ADMIN">Admin</option>
+                                </select>
+                            </div>
+                            <div class="roles-container">
+                                <div class="roles-section">
+                                    <h4>Available Contents</h4>
+                                    <div id="availableContentsList" class="roles-list"></div>
+                                </div>
+                                <div class="roles-section">
+                                    <h4>Selected Contents</h4>
+                                    <div id="selectedContentsList" class="roles-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('groupManageResourcesModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveGroupResourcesManagement()">Save Resources</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Group Resource Management Modal (legacy - keeping for backward compatibility) -->
+    <div id="groupResourceManagementModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Group Resource Access</h3>
+                <span class="close" onclick="closeModal('groupResourceManagementModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="groupResourceManagementForm">
+                    <div class="form-group">
+                        <label for="groupResourceManagementGroupId">Group ID:</label>
+                        <input type="text" id="groupResourceManagementGroupId" name="groupId" readonly class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="groupResourceManagementGroupName">Group:</label>
+                        <input type="text" id="groupResourceManagementGroupName" name="groupName" readonly class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="groupResourceManagementCurrentResources">Current Resource Accesses:</label>
+                        <div id="groupResourceManagementCurrentResources" class="current-groups-display"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="groupResourceManagementAddResource">Add Resource Set:</label>
+                        <select id="groupResourceManagementAddResource" name="resourceSetId" class="form-input">
+                            <option value="">Select Resource Set</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="groupResourceManagementPermissionLevel">Permission Level:</label>
+                        <select id="groupResourceManagementPermissionLevel" name="permissionLevel" class="form-input">
+                            <option value="">Select Permission Level</option>
+                            <option value="NONE">None</option>
+                            <option value="READ">Read</option>
+                            <option value="WRITE">Write</option>
+                            <option value="DELETE">Delete</option>
+                            <option value="ADMIN">Admin</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('groupResourceManagementModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="addResourceAccessToGroup()">Add Resource Access</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JSON View Modal -->
+    <div id="jsonModal" class="modal">
+        <div class="modal-content" style="max-width: 90%; max-height: 90%;">
+            <div class="modal-header">
+                <h3><i class="fas fa-code"></i> User Compact JSON Response</h3>
+                <span class="close" onclick="closeModal('jsonModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="json-container">
+                    <pre id="jsonContent" class="json-content"></pre>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('jsonModal')">Close</button>
+                <button class="btn btn-primary" onclick="copyJsonToClipboard()">
+                    <i class="fas fa-copy"></i> Copy JSON
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Group Resource Selection Modal -->
+    <div id="groupResourceSelectModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h3>Select Resources & Permissions</h3>
+                <span class="close" onclick="closeModal('groupResourceSelectModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Organization</label>
+                    <select id="groupResourceSelectOrg" disabled>
+                        <option value="">Select Organization</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <h4>Gateways</h4>
+                    <div id="groupGatewayList" class="data-grid" style="max-height: 220px; overflow:auto;"></div>
+                    <div class="form-group" style="margin-top:8px;">
+                        <label for="groupGatewayPermission">Gateway Permission</label>
+                        <select id="groupGatewayPermission">
+                            <option value="NONE">None</option>
+                            <option value="READ">Read</option>
+                            <option value="WRITE">Write</option>
+                            <option value="DELETE">Delete</option>
+                            <option value="ADMIN">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <h4>Contents</h4>
+                    <div id="groupContentList" class="data-grid" style="max-height: 220px; overflow:auto;"></div>
+                    <div class="form-group" style="margin-top:8px;">
+                        <label for="groupContentPermission">Content Permission</label>
+                        <select id="groupContentPermission">
+                            <option value="NONE">None</option>
+                            <option value="READ">Read</option>
+                            <option value="WRITE">Write</option>
+                            <option value="DELETE">Delete</option>
+                            <option value="ADMIN">Admin</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="clearGroupResourceSelection()">Clear</button>
+                <button class="btn btn-primary" onclick="confirmGroupResourceSelection()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Group Roles Management Modal -->
+    <div id="groupRolesManagementModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h3>Manage Group Roles</h3>
+                <span class="close" onclick="closeModal('groupRolesManagementModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="groupRolesManagementGroupId">Group ID:</label>
+                    <input type="text" id="groupRolesManagementGroupId" readonly class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="groupRolesManagementGroupName">Group:</label>
+                    <input type="text" id="groupRolesManagementGroupName" readonly class="form-input">
+                </div>
+                <div class="form-group">
+                    <div class="roles-selection-container">
+                        <div class="roles-section">
+                            <h4>Available Roles</h4>
+                            <div id="availableRolesList" class="roles-list"></div>
+                        </div>
+                        <div class="roles-section">
+                            <h4>Selected Roles</h4>
+                            <div id="selectedRolesList" class="roles-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('groupRolesManagementModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveGroupRolesManagement()">Save Roles</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Group View Roles Modal (for default groups) -->
+    <div id="groupViewRolesModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h3>View Group Roles</h3>
+                <span class="close" onclick="closeModal('groupViewRolesModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="groupViewRolesGroupId">Group ID:</label>
+                    <input type="text" id="groupViewRolesGroupId" readonly class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="groupViewRolesGroupName">Group:</label>
+                    <input type="text" id="groupViewRolesGroupName" readonly class="form-input">
+                </div>
+                <div class="form-group">
+                    <div class="roles-container">
+                        <div class="roles-section">
+                            <h4>Assigned Roles</h4>
+                            <div id="viewSelectedRolesList" class="roles-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('groupViewRolesModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=2.5&t=1734519000"></script>
+</body>
+</html> 
